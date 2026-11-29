@@ -1,0 +1,35 @@
+{% extends "guessnumber/base.html" %}
+
+{% block content %}
+<h2>Гра #{{ game.pk }}</h2>
+<p>Я загадав число від 1 до 100. Підказка «Більше» означає, що загадане число більше за ваше.</p>
+
+{% if finished %}
+<p><strong>Ви вгадали число {{ game.number }} за {{ tries|length }} спроб!</strong></p>
+<form method="post" action="{% url 'new_game' %}">
+    {% csrf_token %}
+    <button type="submit">Нова гра</button>
+</form>
+{% else %}
+<form method="post">
+    {% csrf_token %}
+    {{ form.as_p }}
+    <button type="submit">Спробувати</button>
+</form>
+{% endif %}
+
+<table>
+    <tr>
+        <th>Число</th>
+        <th>Підказка</th>
+        <th>Час</th>
+    </tr>
+    {% for try in tries %}
+    <tr>
+        <td>{{ try.guess }}</td>
+        <td>{{ try.get_result_display }}</td>
+        <td>{{ try.created_at|date:"H:i:s" }}</td>
+    </tr>
+    {% endfor %}
+</table>
+{% endblock %}

@@ -1,0 +1,27 @@
+<!DOCTYPE html>
+<html lang="uk">
+<head>
+    <meta charset="UTF-8">
+    <title>Вгадай число</title>
+    <style>
+        body { font-family: sans-serif; max-width: 640px; margin: 40px auto; padding: 0 16px; }
+        nav { display: flex; justify-content: space-between; align-items: center; margin-bottom: 24px; }
+        table { width: 100%; border-collapse: collapse; margin-top: 16px; }
+        th, td { border-bottom: 1px solid #ccc; padding: 8px; text-align: left; }
+        .errorlist { color: #c00; }
+    </style>
+</head>
+<body>
+    <nav>
+        <a href="{% url 'index' %}">Вгадай число</a>
+        {% if user.is_authenticated %}
+        <form method="post" action="{% url 'logout' %}">
+            {% csrf_token %}
+            {{ user.username }}
+            <button type="submit">Вийти</button>
+        </form>
+        {% endif %}
+    </nav>
+    {% block content %}{% endblock %}
+</body>
+</html>
